@@ -98,6 +98,78 @@ export const education = {
   period: "2020 — 2024",
 };
 
+/**
+ * Certifications, as listed on LinkedIn, each linked to its public credential.
+ * An issuer with more than one is drawn as a single stacked tile that spreads
+ * its certificates out on hover; `short` and `level` are how a card in that
+ * stack titles itself, while `name` stays the full official name.
+ */
+export type Cert = { name: string; short?: string; level?: string; issued: string; expires?: string; href: string };
+export const certifications: { issuer: string; certs: Cert[] }[] = [
+  {
+    issuer: "Anthropic",
+    certs: [
+      {
+        name: "Claude Certified Developer — Foundations",
+        issued: "Sep 2026",
+        expires: "Sep 2027",
+        href: "https://www.credly.com/badges/d24aff5e-718f-47ae-b851-dbb5e59c30f3",
+      },
+    ],
+  },
+  {
+    issuer: "Stripe",
+    certs: [
+      {
+        name: "Stripe Professional Billing Architect",
+        level: "Professional",
+        short: "Billing Architect",
+        issued: "Sep 2026",
+        expires: "Sep 2028",
+        href: "https://stripecertifications.credential.net/b9c3f036-ecb6-4c27-ac0c-594f19af429b",
+      },
+      {
+        name: "Stripe Professional Billing Developer",
+        level: "Professional",
+        short: "Billing Developer",
+        issued: "Sep 2026",
+        href: "https://stripecertifications.credential.net/67d20f26-ea61-46cd-b7b1-9b6fc1c69fe2",
+      },
+      {
+        name: "Stripe Professional Payments Developer",
+        level: "Professional",
+        short: "Payments Developer",
+        issued: "Sep 2026",
+        href: "https://stripecertifications.credential.net/757376b4-9d22-4453-b983-d19097504d9b",
+      },
+      {
+        name: "Stripe Professional Platform Developer",
+        level: "Professional",
+        short: "Platform Developer",
+        issued: "Sep 2026",
+        href: "https://stripecertifications.credential.net/e921d6be-1fe1-4b51-9bc7-100cc3708582",
+      },
+      {
+        name: "Stripe Associate Developer",
+        short: "Associate Developer",
+        issued: "Sep 2026",
+        href: "https://stripecertifications.credential.net/51589bd9-214e-4613-a6a9-f47f40af86a6",
+      },
+    ],
+  },
+  {
+    issuer: "Bubble",
+    certs: [
+      {
+        name: "Bubble Developer Certificate",
+        issued: "May 2025",
+        expires: "May 2027",
+        href: "https://meta-q.cdn.bubble.io/f1746275763977x612251649495297400/Muhammad%20Ammaad_Tehseen_Bubble%20Developer%20Certificate_20250503.pdf",
+      },
+    ],
+  },
+];
+
 /** The About page. Longer form than the home page's three-channel bio. */
 export const about = {
   lede: "I build the half of a product that has to keep working after launch.",

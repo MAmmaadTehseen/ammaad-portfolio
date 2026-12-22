@@ -14,6 +14,7 @@ import {
   alsoBuilt,
   bio,
   capabilities,
+  certifications,
   contact,
   education,
   experience,
@@ -22,7 +23,7 @@ import {
   services,
   stackGroups,
 } from "@/content/site";
-import type { Channel, Project, Tier } from "@/content/site";
+import type { Cert, Channel, Project, Tier } from "@/content/site";
 
 const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -513,8 +514,42 @@ function timetable() {
       <div class="sh"><h2 data-split>Timetable</h2><p>${word(experience.length)} roles shipping production platforms on MERN and Next.js, after a degree in information technology.</p></div>
       <div class="tl" id="tl" data-r data-a="${A}" data-b="${B}">${tl}</div>
       <div class="jobs" id="jobs">${jobs}</div>
+      ${certs()}
     </div>
   </section>`;
+}
+
+/* ---------- certifications, drawn as tickets ----------
+   A lone certificate is one ticket. An issuer with several is one tile with
+   the rest stacked behind it; the page script fans them out into the air on
+   hover, focus or tap. Every certificate is a real link in the markup, so with
+   scripts off the stack is simply a list under its tile. */
+const CERT_LINE = ["blue", "red", "orange", "teal"];
+const valid = (c: Cert) => `${esc(c.issued)}${c.expires ? ` · valid to ${esc(c.expires)}` : ""}`;
+// a card in a stack is narrow, so its stub carries the issue date alone
+const ticket = (c: Cert, over: string, title: string, compact = false) =>
+  `<a class="tk" href="${esc(c.href)}" target="_blank" rel="noopener"><span class="ov"><i></i>${esc(over)}</span><b class="nm">${esc(title)}</b><span class="pf"></span><span class="ft"><span>${compact ? esc(c.issued) : valid(c)}</span><span class="vf">Verify ↗</span></span></a>`;
+
+function certs() {
+  const total = certifications.reduce((n, g) => n + g.certs.length, 0);
+  const tiles = certifications
+    .map((g, i) => {
+      const lc = `--lc:var(--${CERT_LINE[i % CERT_LINE.length]})`;
+      if (g.certs.length === 1) return `<li class="cert" data-r style="${lc}">${ticket(g.certs[0], g.issuer, g.certs[0].name)}</li>`;
+      const dates = [...new Set(g.certs.map((c) => c.issued))].join(" · ");
+      const cards = g.certs
+        .map((c, k) => `<li class="dc" style="--k:${k}">${ticket(c, `${g.issuer}${c.level ? ` ${c.level}` : ""}`, c.short ?? c.name, true)}</li>`)
+        .join("");
+      return `<li class="cert deck" data-r data-deck data-nomag style="${lc}">
+        <div class="tk face"><span class="ov"><i></i>${esc(g.issuer)}<em aria-hidden="true">×${g.certs.length}</em></span><b class="nm">${word(g.certs.length)} ${esc(g.issuer)} certifications</b><span class="sub" aria-hidden="true">${g.certs.map((c) => esc(c.short ?? c.name)).join(" · ")}</span><span class="pf"></span><span class="ft"><span>${esc(dates)}</span><span class="hint" aria-hidden="true"><span class="hm">Hover to spread them out</span><span class="ht">Tap to spread them out</span></span></span></div>
+        <ul class="dk" style="--c:${(g.certs.length - 1) / 2}" aria-label="${esc(`${g.issuer} certifications`)}">${cards}</ul>
+      </li>`;
+    })
+    .join("");
+  return `<div class="certs" id="certs">
+        <div class="cert-h"><h3>Certified</h3><p>${word(total)} certifications, each linked to the issuer's own record.</p></div>
+        <ul class="cert-row">${tiles}</ul>
+      </div>`;
 }
 
 function aboutSection() {

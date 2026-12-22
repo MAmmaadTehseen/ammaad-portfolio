@@ -440,6 +440,54 @@ export function start(): () => void {
     upd();
   }
 
+  /* ---------- certification deck: one tile that spreads its cards into the air ----------
+     A mouse opens it by hovering, the keyboard by tabbing into its cards, touch by
+     tapping the tile. It opens upward unless the tile is too near the top of the
+     screen; on a phone, if the cards still would not fit, the page eases over to them. */
+  $$("[data-deck]").forEach((dk) => {
+    const face = $(".face", dk),
+      first = $(".dc", dk),
+      n = $$(".dc", dk).length;
+    if (!face || !first) return;
+    let t = 0,
+      pt = "";
+    const place = () => {
+      const r = dk.getBoundingClientRect(),
+        wide = innerWidth >= 900,
+        top = 72,
+        bottom = wide ? 0 : 84,
+        need = first.offsetHeight + (wide ? 64 : 24 + (n - 1) * 72),
+        above = r.top - top,
+        below = innerHeight - bottom - r.bottom,
+        up = above >= need || above >= below;
+      dk.style.setProperty("--th", `${face.offsetHeight}px`);
+      dk.dataset.dir = up ? "up" : "dn";
+      return up ? need - above : need - below;
+    };
+    const open = (v: boolean, scroll = false) => {
+      clearTimeout(t);
+      if (v === dk.classList.contains("open")) return;
+      const short = v ? place() : 0;
+      dk.classList.toggle("open", v);
+      if (scroll && short > 0)
+        scrollBy({ top: dk.dataset.dir === "up" ? -short : short, behavior: RM ? "auto" : "smooth" });
+    };
+    on<PointerEvent>(dk, "pointerenter", (e) => e.pointerType === "mouse" && open(true));
+    on<PointerEvent>(dk, "pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(t);
+      // a short grace period, so crossing the gap between the tile and a card does not drop them
+      t = window.setTimeout(() => open(false), 160);
+    });
+    on(dk, "focusin", () => open(true));
+    on<FocusEvent>(dk, "focusout", (e) => !dk.contains(e.relatedTarget as Node) && open(false));
+    on<PointerEvent>(face, "pointerdown", (e) => (pt = e.pointerType));
+    on(face, "click", () => pt !== "mouse" && open(!dk.classList.contains("open"), true));
+    on<PointerEvent>(d, "pointerdown", (e) => !dk.contains(e.target as Node) && open(false));
+    on<KeyboardEvent>(d, "keydown", (e) => e.key === "Escape" && open(false));
+    cleanups.push(() => clearTimeout(t));
+  });
+
   /* ---------- the transit pass tilts toward the pointer ---------- */
   if (!RM && hoverable) {
     const pw = $(".passw"),
@@ -555,7 +603,7 @@ export function start(): () => void {
         y: r.top - o.y,
         w: r.width,
         h: r.height,
-        me: !(tgt instanceof SVGElement) && r.width <= 620 && r.height <= 110 ? me : null,
+        me: !(tgt instanceof SVGElement) && r.width <= 620 && r.height <= 110 && !tgt.closest("[data-nomag]") ? me : null,
       };
     };
     const hover = (el: Element | null) => {

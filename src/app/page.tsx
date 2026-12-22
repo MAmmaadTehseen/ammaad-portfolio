@@ -1,4 +1,4 @@
-import { meta, profile } from "@/content/site";
+import { certifications, meta, profile } from "@/content/site";
 import { homeHTML } from "@/site/render";
 
 /**
@@ -21,6 +21,15 @@ const PROFILE_SCHEMA = {
     url: profile.site,
     image: `${profile.site}${profile.photo.src}`,
     sameAs: profile.socials.map((social) => social.href),
+    hasCredential: certifications.flatMap((group) =>
+      group.certs.map((cert) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: cert.name,
+        credentialCategory: "certification",
+        url: cert.href,
+        recognizedBy: { "@type": "Organization", name: group.issuer },
+      })),
+    ),
   },
 };
 
