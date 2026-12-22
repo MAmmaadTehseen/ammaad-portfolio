@@ -1,14 +1,21 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
+/** The light map palette from globals.css, as plain hex for the share cards. */
 export const OG = {
-  bg: "#0e1108",
-  ink: "#f2f2ec",
-  muted: "#a4a699",
-  dim: "#74766a",
-  signal: "#fa9524",
-  primary: "#a4c752",
-  line: "#2b2f22",
+  paper: "#ffffff",
+  ink: "#121212",
+  muted: "#575757",
+  rule: "#e3e2dd",
+  soft: "#f4f3ef",
+  red: "#d7322b",
+  blue: "#1d56c9",
+  orange: "#ef8a17",
+  teal: "#0d827c",
+  disc: "#ffcd1f",
 };
 
 /**
@@ -30,23 +37,36 @@ async function loadFont(family: string, weight: number) {
 }
 
 export async function loadOgFonts() {
-  const [display, mono] = await Promise.all([
-    loadFont("Archivo", 700),
-    loadFont("Martian+Mono", 400),
+  const [display, displaySemi, text] = await Promise.all([
+    loadFont("Barlow+Condensed", 700),
+    loadFont("Barlow+Condensed", 600),
+    loadFont("Barlow", 500),
   ]);
 
   const fonts = [
-    ...(display
-      ? [{ name: "Archivo", data: display, weight: 700 as const, style: "normal" as const }]
+    ...(display ? [{ name: "Barlow Condensed", data: display, weight: 700 as const, style: "normal" as const }] : []),
+    ...(displaySemi
+      ? [{ name: "Barlow Condensed", data: displaySemi, weight: 600 as const, style: "normal" as const }]
       : []),
-    ...(mono
-      ? [{ name: "Martian Mono", data: mono, weight: 400 as const, style: "normal" as const }]
-      : []),
+    ...(text ? [{ name: "Barlow", data: text, weight: 500 as const, style: "normal" as const }] : []),
   ];
 
   return {
     fonts: fonts.length ? fonts : undefined,
-    displayFont: display ? "Archivo" : "sans-serif",
-    monoFont: mono ? "Martian Mono" : "monospace",
+    displayFont: display ? "Barlow Condensed" : "sans-serif",
+    textFont: text ? "Barlow" : "sans-serif",
   };
+}
+
+/**
+ * The cut-out portrait as a data URI. Satori cannot decode WebP, so a PNG copy
+ * lives beside this file, read at build time and never served on its own.
+ */
+export async function loadFace() {
+  try {
+    const png = await readFile(join(process.cwd(), "src/lib/og-face.png"));
+    return `data:image/png;base64,${png.toString("base64")}`;
+  } catch {
+    return null;
+  }
 }

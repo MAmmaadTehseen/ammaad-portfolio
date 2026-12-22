@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Martian_Mono } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
-import { ChannelProvider } from "@/lib/channel";
-import Boot from "@/components/Boot";
-import Nav from "@/components/Nav";
-import SmoothScroll from "@/components/SmoothScroll";
-import SiteFooter from "@/components/SiteFooter";
+import Behaviour from "@/components/Behaviour";
 import {
   bio,
   capabilities,
@@ -18,16 +14,18 @@ import {
   stackGroups,
 } from "@/content/site";
 
-const archivo = Archivo({
+const barlow = Barlow({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-barlow",
   display: "swap",
 });
 
-const martian = Martian_Mono({
+const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
-  variable: "--font-martian",
+  weight: ["500", "600", "700"],
+  variable: "--font-barlow-c",
   display: "swap",
 });
 
@@ -71,15 +69,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e1108",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1115" },
+  ],
+  colorScheme: "light dark",
 };
 
 /**
- * Marks the document before first paint so a repeat visitor never sees the
- * boot overlay flash in and straight back out. Same trick for reduced motion.
+ * Runs before first paint. `js` lets the stylesheet hide what is about to be
+ * animated in, and the stored channel is applied before anything is drawn, so
+ * a returning recruiter never sees the client bio flash first. If the page
+ * script has not taken over within five seconds (blocked, failed, very slow),
+ * `js` comes off again and every reveal simply shows: nothing stays hidden
+ * waiting on JavaScript.
  */
-const BOOT_GATE = `try{(sessionStorage.getItem('readout:boot')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)&&document.documentElement.classList.add('boot-done')}catch(e){}`;
+const PRE_PAINT = `(function(){var d=document.documentElement;d.classList.add('js');try{var c=localStorage.getItem('readout:channel');if(c==='client'||c==='recruiter'||c==='engineer')d.dataset.ch=c}catch(e){}setTimeout(function(){if(!d.classList.contains('ready'))d.classList.remove('js')},5000)})()`;
 
 /**
  * One linked graph rather than a lone Person.
@@ -126,8 +131,9 @@ const SITE_SCHEMA = {
         addressCountry: "PK",
       },
       // current employer and school: the two entity links Google most often
-      // uses to connect a person to organisations it already knows
-      worksFor: { "@type": "Organization", name: experience[0].org },
+      // uses to connect a person to organisations it already knows. The
+      // employer is only stated when the site names one.
+      ...(experience[0].org ? { worksFor: { "@type": "Organization", name: experience[0].org } } : {}),
       alumniOf: { "@type": "EducationalOrganization", name: education.org },
       hasOccupation: experience.map((role) => ({
         "@type": "Occupation",
@@ -165,38 +171,28 @@ const SITE_SCHEMA = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${martian.variable}`}>
+    // the pre-paint script sets `js` and the stored channel on this element
+    // before React hydrates, so its attributes are expected to differ
+    <html
+      lang="en"
+      data-ch="client"
+      className={`${barlow.variable} ${barlowCondensed.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: BOOT_GATE }} />
-        <noscript>
-          {/* without JS there is no boot sequence to dismiss, so never show one */}
-          {/* [data-reveal] alone left the split headings and the motion-driven
-              bits invisible: they start hidden and are animated in by JS that
-              never runs here. Everything that hides itself for motion has to be
-              put back, or the page ships with holes in it. */}
-          <style>{`#boot{display:none!important}[data-reveal],[data-motion],[data-split] span{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}`}</style>
-        </noscript>
+        <script dangerouslySetInnerHTML={{ __html: PRE_PAINT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_SCHEMA) }}
         />
       </head>
-      <body className="antialiased">
-        <a
-          href="#index"
-          className="u-mono focus:bg-signal focus:text-bg sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-3 focus:py-2 focus:text-[11px] focus:tracking-[0.12em] focus:uppercase"
-        >
+      <body>
+        <a className="skip" href="#top">
           Skip to content
         </a>
-        <ChannelProvider>
-          <Boot />
-          <SmoothScroll />
-          <Nav />
-          <div className="flex min-h-screen flex-col">
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
-          </div>
-        </ChannelProvider>
+        {children}
+        <canvas id="trail" aria-hidden="true" />
+        <Behaviour />
       </body>
     </html>
   );

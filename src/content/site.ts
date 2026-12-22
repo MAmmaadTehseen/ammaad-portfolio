@@ -58,8 +58,8 @@ export const profile = {
     { label: "X", href: "https://x.com/MAmmaadTehseen", handle: "@MAmmaadTehseen" },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/muhammadammaadtehseen",
-      handle: "in/muhammadammaadtehseen",
+      href: "https://www.linkedin.com/in/mammaadtehseen",
+      handle: "in/mammaadtehseen",
     },
   ],
 };
@@ -68,7 +68,8 @@ export const profile = {
 export const experience = [
   {
     role: "Full-Stack Developer (MERN / Next.js)",
-    org: "Hashlogics",
+    /** Left blank on purpose: the employer is not named on the site. */
+    org: "",
     location: "Lahore, Pakistan",
     period: "Nov 2024 — present",
     points: [
@@ -93,7 +94,7 @@ export const experience = [
 
 export const education = {
   degree: "BSc Information Technology (BSIT)",
-  org: "GCS — affiliated with the University of Punjab",
+  org: "University of Punjab",
   period: "2020 — 2024",
 };
 
@@ -119,7 +120,7 @@ export const about = {
     },
   ],
   now: [
-    "Full-stack developer at Hashlogics, delivering client platforms end to end across coliving, healthcare and education.",
+    "Full-stack developer delivering client platforms end to end across coliving, healthcare and education.",
     "Building AI-augmented products: RAG assistants, automated email engines, and n8n pipelines that turn meetings into assigned work.",
     "Taking freelance projects — SaaS builds, AI features, automation and rescues of existing apps — remote, across any timezone.",
   ],
@@ -151,7 +152,7 @@ export const bio: Record<Channel, { lede: string; body: string }> = {
   recruiter: {
     lede: "Full-stack developer, two years shipping production platforms on MERN and Next.js.",
     body:
-      "Currently at Hashlogics, delivering client platforms end to end — architecture, build and client communication. Next.js and React on the front; Node, Express and Prisma over PostgreSQL, plus Supabase, on the back. The specialism is AI-powered products and workflow automation: RAG assistants, OpenAI pipelines and multi-tenant SaaS, with integration work across Stripe, Mailgun and twenty-odd third-party services.",
+      "Currently delivering client platforms end to end — architecture, build and client communication. Next.js and React on the front; Node, Express and Prisma over PostgreSQL, plus Supabase, on the back. The specialism is AI-powered products and workflow automation: RAG assistants, OpenAI pipelines and multi-tenant SaaS, with integration work across Stripe, Mailgun and twenty-odd third-party services.",
   },
   engineer: {
     lede: "I like the parts that page you at 3am.",
@@ -260,7 +261,7 @@ export const projects: Project[] = [
     depth: "showcase",
     featured: true,
     year: "2025",
-    role: "Tech lead · Hashlogics",
+    role: "Tech lead",
     lede: {
       client:
         "The operating system for a Swiss coliving operator running eight communities — intake, booking, contracts, residency and checkout unified in one platform.",
@@ -334,7 +335,7 @@ export const projects: Project[] = [
     depth: "showcase",
     featured: true,
     year: "2026",
-    role: "Full-stack developer · Hashlogics",
+    role: "Full-stack developer",
     lede: {
       client:
         "Matches cancer patients to the clinical trials that actually fit them, then writes the report a clinician, nurse or insurer needs — with the compliance a healthcare product has to carry.",
@@ -457,7 +458,7 @@ export const projects: Project[] = [
     depth: "showcase",
     featured: true,
     year: "2025",
-    role: "Full-stack developer · Hashlogics",
+    role: "Full-stack developer",
     lede: {
       client:
         "Captures, nurtures and converts patient leads with no manual follow-up, and answers patient questions around the clock. HIPAA-compliant, with a BAA and data-use consent.",
@@ -576,7 +577,7 @@ export const projects: Project[] = [
     depth: "showcase",
     featured: true,
     year: "2025",
-    role: "Tech lead · Hashlogics",
+    role: "Tech lead",
     lede: {
       client:
         "Meetings end to end, across two engagements: a workspace that runs a team's meetings — scheduling, agendas, minutes and attendance — and, for Little Tree Confections, an automation that turns every recorded meeting into assigned, prioritised tasks and a CEO dashboard that is already current.",
@@ -641,7 +642,7 @@ export const projects: Project[] = [
     depth: "showcase",
     featured: true,
     year: "2026",
-    role: "Full-stack developer · Hashlogics",
+    role: "Full-stack developer",
     lede: {
       client:
         "One workspace that runs a freelance business — clients, projects, time tracking, invoices and payment reminders — instead of five tools that never agree.",
@@ -845,7 +846,7 @@ export const projects: Project[] = [
     tier: "closed",
     depth: "showcase",
     year: "2025",
-    role: "Tech lead · Hashlogics",
+    role: "Tech lead",
     lede: {
       client:
         "HR teams never miss a birthday or work anniversary again. It tracks every milestone, reminds them in time, and sends a real printed card or a gift to the person's home.",
@@ -898,7 +899,7 @@ export const projects: Project[] = [
     tier: "live",
     depth: "showcase",
     year: "2025",
-    role: "Full-stack developer · Hashlogics",
+    role: "Full-stack developer",
     lede: {
       client:
         "A two-sided marketplace for buying and selling Swiss SMEs — vetted listings, anonymised public previews, and confidential detail released only to verified buyers under NDA.",
@@ -978,7 +979,7 @@ export const projects: Project[] = [
     tier: "live",
     depth: "showcase",
     year: "2025",
-    role: "Full-stack developer · Hashlogics",
+    role: "Full-stack developer",
     lede: {
       client:
         "Runs a protection-dog kennel day to day: every dog, kennel and staff member, with activity check-ins, missed activities flagged, health reports and analytics.",
@@ -1068,7 +1069,7 @@ export const projects: Project[] = [
     tier: "closed",
     depth: "showcase",
     year: "2024",
-    role: "Full-stack developer · Hashlogics",
+    role: "Full-stack developer",
     lede: {
       client:
         "Generated complete EPSO-style case-study exercises for EU civil-service exam practice — the scenario and its documents — delivered as a finished document.",

@@ -1,11 +1,5 @@
-import Hero from "@/components/Hero";
-import Intro from "@/components/Intro";
-import Marquee from "@/components/Marquee";
-import Reel from "@/components/Reel";
-import StackPanel from "@/components/StackPanel";
-import Services from "@/components/Services";
-import Contact from "@/components/Contact";
-import { capabilities, featured, meta, profile, projects } from "@/content/site";
+import { meta, profile } from "@/content/site";
+import { homeHTML } from "@/site/render";
 
 /**
  * Google requires a ProfilePage to name its mainEntity. The person's full node
@@ -30,6 +24,12 @@ const PROFILE_SCHEMA = {
   },
 };
 
+/**
+ * The whole page is server-rendered HTML built from site.ts: all three channel
+ * bios and every project's three readings ship in it, and the channel switch
+ * only changes which of them CSS shows. Do not turn that into conditional
+ * rendering; it would hide two thirds of the writing from crawlers.
+ */
 export default function Page() {
   return (
     <>
@@ -37,22 +37,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PROFILE_SCHEMA) }}
       />
-      <Hero />
-      <Intro />
-      <Services />
-      <Marquee items={capabilities} />
-      <Reel
-        items={featured.map((project) => ({
-          id: project.id,
-          name: project.name,
-          tier: project.tier,
-          lede: project.lede.recruiter,
-          stack: project.stack.slice(0, 5),
-        }))}
-        total={projects.length}
-      />
-      <StackPanel />
-      <Contact />
+      <div dangerouslySetInnerHTML={{ __html: homeHTML() }} />
     </>
   );
 }
