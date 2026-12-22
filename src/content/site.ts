@@ -791,6 +791,7 @@ export const projects: Project[] = [
       "Subscription billing, invoices and failed-payment recovery",
       "A community members actually post in, with live presence",
       "Admin analytics that answer who is at risk of leaving, and why",
+      "Full redesign: 22 modules and 446 components restyled, with no features removed",
     ],
     internals: [
       "RAG assistant over the course library with a bounded function-calling loop, so it reports real member data instead of inventing metrics",
@@ -798,6 +799,7 @@ export const projects: Project[] = [
       "Socket-driven presence roster in Redis; last-login timestamps proved unreliable, so activity is derived from connections",
       "One email transport with an observer tap, so every send is logged and body-redacted without touching a single call site",
       "Hand-written idempotent migrations — the production database cannot be reset",
+      "Full redesign across 22 modules and 446 components (542 files) with zero features dropped; 25 gaps in backend data were logged for the API, not faked in the UI",
     ],
     flow: {
       nodes: [
