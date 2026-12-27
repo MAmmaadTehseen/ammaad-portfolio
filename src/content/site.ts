@@ -1413,6 +1413,260 @@ export const alsoBuilt: { name: string; note: string }[] = [
   { name: "Porta-cabin booking site", note: "Landing page, booking form and admin table for a luxury cabin rental" },
 ];
 
+/**
+ * Merged pull requests to other people's projects. To add one, put a line in
+ * that project's `prs`, or add the project; the totals in the headline are
+ * counted from this list. `featured` gives a PR a card, in the order listed
+ * here; the rest go in the "Show all" list. `stars` is approximate and written
+ * by hand. `partOf` folds a second repository into its parent project's count.
+ * The wording is "contributor": never maintainer, member or employee.
+ */
+export type PullRequest = { what: string; href: string; featured?: boolean };
+export type OpenSourceProject = { name: string; stars?: string; partOf?: string; prs: PullRequest[] };
+export const openSource: { title: string; note: string; all: string; projects: OpenSourceProject[] } = {
+  title: "Open source contributions",
+  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Sequelize, Ember.js and Chakra UI's Zag.",
+  all: "https://github.com/search?q=author%3AMAmmaadTehseen+is%3Apr+is%3Amerged&type=pullrequests",
+  projects: [
+    {
+      name: "Ionic Framework",
+      stars: "52k+",
+      prs: [
+        {
+          what: "Fixed overlays so they respect the keyboardClose setting and no longer close the phone keyboard.",
+          href: "https://github.com/ionic-team/ionic-framework/pull/31867",
+          featured: true,
+        },
+      ],
+    },
+    {
+      name: "Sequelize",
+      stars: "30k+",
+      prs: [
+        {
+          what: 'Fixed sync() adding indexes to existing tables when "alter" was not requested.',
+          href: "https://github.com/sequelize/sequelize/pull/18689",
+          featured: true,
+        },
+      ],
+    },
+    {
+      name: "Ember.js",
+      stars: "22k+",
+      prs: [
+        {
+          what: "Clearer error message for named blocks nested inside other blocks.",
+          href: "https://github.com/emberjs/ember.js/pull/21959",
+          featured: true,
+        },
+        {
+          what: "Documented that {{#each}} does not support sparse arrays.",
+          href: "https://github.com/emberjs/ember.js/pull/21953",
+        },
+      ],
+    },
+    {
+      name: "Zag, by Chakra UI",
+      stars: "5k+",
+      prs: [
+        {
+          what: "Fixed the drawer reporting the wrong height during transitions.",
+          href: "https://github.com/chakra-ui/zag/pull/3860",
+          featured: true,
+        },
+      ],
+    },
+    {
+      name: "stdlib",
+      stars: "6k+",
+      prs: [
+        {
+          what: "Fixed a statistics function (signrank CDF) that rounded values instead of flooring them.",
+          href: "https://github.com/stdlib-js/stdlib/pull/17800",
+          featured: true,
+        },
+      ],
+    },
+    {
+      name: "AntV X6",
+      stars: "6k+",
+      prs: [
+        {
+          what: "Fixed cell tools staying visible after their diagram cell was hidden.",
+          href: "https://github.com/antvis/X6/pull/5143",
+          featured: true,
+        },
+      ],
+    },
+    {
+      name: "Sequelize website",
+      partOf: "Sequelize",
+      prs: [
+        {
+          what: "Updated the docs for the sync() change.",
+          href: "https://github.com/sequelize/website/pull/861",
+        },
+      ],
+    },
+    {
+      name: "JavaScript Obfuscator",
+      stars: "16k+",
+      prs: [
+        {
+          what: "Fixed the options argument of dynamic import() being dropped.",
+          href: "https://github.com/javascript-obfuscator/javascript-obfuscator/pull/1491",
+        },
+      ],
+    },
+    {
+      name: "Vditor",
+      stars: "11k+",
+      prs: [
+        {
+          what: "Fixed bold, italic and strikethrough when the selection has a space at the edge.",
+          href: "https://github.com/Vanessa219/vditor/pull/1962",
+        },
+      ],
+    },
+    {
+      name: "TiddlyWiki",
+      stars: "8k+",
+      prs: [
+        {
+          what: "Links now work when there are spaces around the URL.",
+          href: "https://github.com/TiddlyWiki/TiddlyWiki5/pull/10191",
+        },
+      ],
+    },
+    {
+      name: "Stretchly",
+      stars: "6k+",
+      prs: [
+        {
+          what: "Added break ideas that help avoid dry eyes.",
+          href: "https://github.com/hovancik/stretchly/pull/1927",
+        },
+      ],
+    },
+    {
+      name: "flow-typed",
+      stars: "3k+",
+      prs: [
+        {
+          what: "Fixed the Prettier type definitions on modern Flow.",
+          href: "https://github.com/flow-typed/flow-typed/pull/4707",
+        },
+        {
+          what: "Added the missing cache property to the lodash memoize types.",
+          href: "https://github.com/flow-typed/flow-typed/pull/4709",
+        },
+      ],
+    },
+    {
+      name: "Obsidian Fast Note Sync",
+      stars: "3k+",
+      prs: [
+        {
+          what: "Read-only mode no longer uploads settings to the server.",
+          href: "https://github.com/haierkeys/obsidian-fast-note-sync/pull/343",
+        },
+      ],
+    },
+    {
+      name: "Obsidian Spaced Repetition",
+      stars: "2k+",
+      prs: [
+        {
+          what: "Fixed text below a flashcard disappearing when schedules are saved in callouts.",
+          href: "https://github.com/st3v3nmw/obsidian-spaced-repetition/pull/1697",
+        },
+      ],
+    },
+    {
+      name: "Nanocoder",
+      stars: "2k+",
+      prs: [
+        {
+          what: "Fixed the wrong AI model being used after approving a plan.",
+          href: "https://github.com/Nano-Collective/nanocoder/pull/2533",
+        },
+      ],
+    },
+    {
+      name: "Kobalte",
+      stars: "1.9k+",
+      prs: [
+        {
+          what: "Toast timers now resume after a hovered or focused toast is dismissed.",
+          href: "https://github.com/kobaltedev/kobalte/pull/951",
+        },
+      ],
+    },
+    {
+      name: "Bulwark Webmail",
+      stars: "1.7k+",
+      prs: [
+        {
+          what: "Added a way for a send check to replace the message subject.",
+          href: "https://github.com/bulwarkmail/webmail/pull/2276",
+        },
+        {
+          what: "Fixed Backspace interrupting IME text input (such as Japanese) in the composer.",
+          href: "https://github.com/bulwarkmail/webmail/pull/2320",
+        },
+      ],
+    },
+    {
+      name: "CSpell",
+      stars: "1.7k+",
+      prs: [
+        {
+          what: "Unreadable config files are now reported instead of ignored.",
+          href: "https://github.com/streetsidesoftware/cspell/pull/9769",
+        },
+      ],
+    },
+    {
+      name: "ONEARMY Community Platform",
+      stars: "1.4k+",
+      prs: [
+        {
+          what: "Moved the profile badge label to the new UI library.",
+          href: "https://github.com/ONEARMY/community-platform/pull/5092",
+        },
+        {
+          what: "Fixed long profile badge names not wrapping.",
+          href: "https://github.com/ONEARMY/community-platform/pull/5112",
+        },
+        {
+          what: "Moved the user settings buttons to the new UI library.",
+          href: "https://github.com/ONEARMY/community-platform/pull/5185",
+        },
+      ],
+    },
+    {
+      name: "e18e module-replacements",
+      stars: "1k+",
+      prs: [
+        {
+          what: "Added hash.js to the list of packages with better replacements.",
+          href: "https://github.com/e18e/module-replacements/pull/1434",
+        },
+      ],
+    },
+    {
+      name: "React Bootstrap Typeahead",
+      stars: "1k+",
+      prs: [
+        {
+          what: "Fixed search highlighting for text with accents and special characters.",
+          href: "https://github.com/ericgio/react-bootstrap-typeahead/pull/884",
+        },
+      ],
+    },
+  ],
+};
+
 // pure-annotated so a client bundle that never uses these can still drop the
 // project data — a bare top-level call would pin all of it into every chunk
 export const showcase = /* @__PURE__ */ projects.filter((project) => project.depth === "showcase");

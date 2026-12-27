@@ -42,6 +42,8 @@ html[data-ch=client] .ch:not(.c-client),html[data-ch=recruiter] .ch:not(.c-recru
 .links{display:flex;gap:4px;margin-inline-start:auto}
 .links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:16px;transition:background .2s}
 .links a:hover{background:var(--soft)}
+.links .xl{white-space:nowrap}
+@media (max-width:1139px){.links .xl{display:none}}
 .links a[aria-current]{background:var(--ink);color:var(--bg)}
 .prog{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--lc,var(--ink));transform-origin:0 50%;transform:scaleX(0);transition:background .4s}
 .sw{position:relative;display:flex;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--rule)}
@@ -296,6 +298,33 @@ details .dg{margin:0}
 .also div{flex:1 1 300px}
 .also b{font:700 20px var(--dsp)}
 @media (max-width:760px){.small{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- open source ---------- */
+.osn{font:600 clamp(24px,2.3vw,32px)/1.15 var(--dsp);margin-bottom:12px}
+.sh .osn{color:var(--ink);max-width:26ch}
+.os .grid{align-items:stretch}
+.os .card{position:relative;background:var(--soft)}
+.mg{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:999px;background:var(--lc);color:#121212;font-weight:700;font-size:14px;line-height:1.5}
+/* the whole card is the link's target */
+.os .card .wl{margin-top:auto}
+.os .card .wl::after{content:"";position:absolute;inset:0;border-radius:20px}
+.os .card .wl:focus-visible{outline:none}
+.os .card .wl:focus-visible::after{outline:3px solid var(--blue);outline-offset:3px}
+.osd{margin-top:24px}
+.osd>summary{padding:8px 18px 8px 14px;border-radius:999px;border:1.5px solid var(--ink);font-size:15px}
+.osd[open] .sm,.osd:not([open]) .sl{display:none}
+.osl{columns:2;column-gap:clamp(24px,4vw,56px);margin-top:28px}
+.osg{break-inside:avoid;padding-bottom:26px}
+.osh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;padding-top:14px;border-top:1.5px solid var(--ink)}
+.osh h4{font-size:24px}
+.osh span{color:var(--mut);font-size:14px;font-weight:500}
+.osg a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:44px;padding:9px 0;text-decoration:none;font-size:16px;color:var(--mut);transition:color .2s}
+.osg li+li a{border-top:1px solid var(--rule)}
+.osg b{flex:none;font-weight:600;font-size:15px;color:var(--ink)}
+.osg a:hover{color:var(--ink)}
+.osg a:hover b{text-decoration:underline 2px var(--lc);text-underline-offset:4px}
+.os .go{margin-top:24px}
+@media (max-width:820px){.osl{columns:1}}
 
 /* ---------- timetable ---------- */
 .tt{background:var(--soft)}
