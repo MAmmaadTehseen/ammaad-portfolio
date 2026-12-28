@@ -1428,7 +1428,7 @@ export type PullRequest = { what: string; href: string; featured?: boolean; quot
 export type OpenSourceProject = { name: string; stars?: string; partOf?: string; prs: PullRequest[] };
 export const openSource: { title: string; note: string; all: string; projects: OpenSourceProject[] } = {
   title: "Open source contributions",
-  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Sequelize, Ember.js and Chakra UI's Zag.",
+  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Sequelize, Ember.js and Google Chrome Labs' Bubblewrap.",
   all: "https://github.com/search?q=author%3AMAmmaadTehseen+is%3Apr+is%3Amerged&type=pullrequests",
   projects: [
     {
@@ -1474,13 +1474,17 @@ export const openSource: { title: string; note: string; all: string; projects: O
       ],
     },
     {
-      name: "Zag, by Chakra UI",
-      stars: "5k+",
+      name: "Bubblewrap, by Google Chrome Labs",
+      stars: "3k+",
       prs: [
         {
-          what: "Fixed the drawer reporting the wrong height during transitions.",
-          href: "https://github.com/chakra-ui/zag/pull/3860",
+          what: "Fixed the install command failing when you name the app file.",
+          href: "https://github.com/GoogleChromeLabs/bubblewrap/pull/1097",
           featured: true,
+        },
+        {
+          what: "Folder paths starting with ~ now work for the JDK and Android SDK settings.",
+          href: "https://github.com/GoogleChromeLabs/bubblewrap/pull/1098",
         },
       ],
     },
@@ -1517,16 +1521,12 @@ export const openSource: { title: string; note: string; all: string; projects: O
       ],
     },
     {
-      name: "Bubblewrap, by Google Chrome Labs",
-      stars: "3k+",
+      name: "Zag, by Chakra UI",
+      stars: "5k+",
       prs: [
         {
-          what: "Fixed the install command failing when you name the app file.",
-          href: "https://github.com/GoogleChromeLabs/bubblewrap/pull/1097",
-        },
-        {
-          what: "Folder paths starting with ~ now work for the JDK and Android SDK settings.",
-          href: "https://github.com/GoogleChromeLabs/bubblewrap/pull/1098",
+          what: "Fixed the drawer reporting the wrong height during transitions.",
+          href: "https://github.com/chakra-ui/zag/pull/3860",
         },
       ],
     },
