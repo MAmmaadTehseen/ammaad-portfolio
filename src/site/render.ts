@@ -19,6 +19,7 @@ import {
   education,
   experience,
   openSource,
+  type PullRequest,
   profile,
   projects,
   services,
@@ -90,6 +91,7 @@ const ICON = {
   chat: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>',
   mail: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
   merge: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="13" r="2.6"/><path d="M6 8v8M6 8c0 3.4 3 5 9 5"/></svg>',
+  quote: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18V12.4C3 8.6 5 6 9 5l.8 2C7.7 7.8 6.7 9 6.600 11H10v7zm11 0v-5.6C14 8.600 16 6 20 5l.8 2c-2.1.8-3.1 2-3.2 4H21v7z"/></svg>',
   star: '<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 7.6 3.9 10.9 12 12-8.1 1.1-11.1 4.4-12 12-.9-7.6-3.9-10.9-12-12 8.1-1.1 11.1-4.4 12-12z"/></svg>',
 };
 
@@ -464,19 +466,26 @@ function work() {
 
 /* ---------- open source: merged pull requests to other people's projects ----------
    The featured ones are cards; the rest sit in a <details>, so all of them are
-   in the markup and the list opens with scripts off. */
+   in the markup and the list opens with scripts off. What a maintainer said is a
+   native popover behind a button, so it opens with scripts off too; the page script
+   adds the hover and puts it beside the button. */
 function contributions() {
   const all = openSource.projects;
   const total = all.reduce((n, p) => n + p.prs.length, 0),
     count = new Set(all.map((p) => p.partOf ?? p.name)).size;
   const no = (href: string) => `#${esc(href.split("/").pop())}`;
   const stars = (s?: string) => (s ? `<span>${esc(s)} stars</span>` : "");
+  const qid = (href: string) => `said-${href.split("/").slice(3).join("-").toLowerCase()}`;
+  const said = (name: string, r: PullRequest) =>
+    r.quote
+      ? `<button type="button" class="qb" popovertarget="${esc(qid(r.href))}">${ICON.quote}<span class="sr">What the maintainer said about ${esc(name)} ${no(r.href)}</span></button>`
+      : "";
 
   const cards = all
     .flatMap((p) => p.prs.filter((r) => r.featured).map((r) => ({ p, r })))
     .map(
-      ({ p, r }) => `<li class="card">
-      <div class="meta"><span class="mg">${ICON.merge}Merged</span>${stars(p.stars)}</div>
+      ({ p, r }) => `<li class="card"${r.quote ? " data-said" : ""}>
+      <div class="meta"><span class="mg">${ICON.merge}Merged</span>${stars(p.stars)}${said(p.name, r)}</div>
       <h3>${esc(p.name)}</h3>
       <p class="ld">${esc(r.what)}</p>
       <a class="wl" href="${esc(r.href)}" target="_blank" rel="noopener">Pull request ${no(r.href)}<span class="sr"> to ${esc(p.name)}, opens in a new tab</span> <span aria-hidden="true">↗</span></a>
@@ -493,10 +502,24 @@ function contributions() {
         <ul>${p.prs
           .map(
             (r) =>
-              `<li><a href="${esc(r.href)}" target="_blank" rel="noopener"><span>${esc(r.what)}</span><b>${no(r.href)}<span class="sr">, opens in a new tab</span> <span aria-hidden="true">↗</span></b></a></li>`,
+              `<li${r.quote ? " data-said" : ""}><a href="${esc(r.href)}" target="_blank" rel="noopener"><span>${esc(r.what)}</span><b>${no(r.href)}<span class="sr">, opens in a new tab</span> <span aria-hidden="true">↗</span></b></a>${said(p.name, r)}</li>`,
           )
           .join("")}</ul>
       </li>`,
+    )
+    .join("");
+
+  const quotes = all
+    .flatMap((p) => p.prs.map((r) => ({ p, r })))
+    .map(({ p, r }) =>
+      r.quote
+        ? `<div class="qc" id="${esc(qid(r.href))}" popover role="dialog" aria-label="What the maintainer said about ${esc(p.name)} ${no(r.href)}">
+        <div class="meta"><span class="mg">${ICON.merge}Merged</span><span>${esc(p.name)} ${no(r.href)}</span></div>
+        <p class="qw">${esc(r.what)}</p>
+        <figure><blockquote cite="${esc(r.quote.href)}">“${esc(r.quote.text)}”</blockquote><figcaption>${esc(r.quote.by)}</figcaption></figure>
+        <a class="wl" href="${esc(r.quote.href)}" target="_blank" rel="noopener">View on GitHub<span class="sr">, opens in a new tab</span> <span aria-hidden="true">↗</span></a>
+      </div>`
+        : "",
     )
     .join("");
 
@@ -509,6 +532,7 @@ function contributions() {
       <ul class="grid" data-nomag data-r>${cards}</ul>
       ${rest ? `<details class="osd" data-nomag><summary><span class="sm">Show all ${total}</span><span class="sl">Show fewer</span></summary><ul class="osl">${rest}</ul></details>` : ""}
       <a class="go" href="${esc(openSource.all)}" target="_blank" rel="noopener">See all on GitHub ↗</a>
+      ${quotes}
     </div>
   </section>`;
 }

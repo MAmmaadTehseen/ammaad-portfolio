@@ -1420,8 +1420,11 @@ export const alsoBuilt: { name: string; note: string }[] = [
  * here; the rest go in the "Show all" list. `stars` is approximate and written
  * by hand. `partOf` folds a second repository into its parent project's count.
  * The wording is "contributor": never maintainer, member or employee.
+ * `quote` is what a maintainer wrote on that PR, shown in a card on hover: their
+ * exact words, linked to the comment, never a bot's.
  */
-export type PullRequest = { what: string; href: string; featured?: boolean };
+export type Quote = { text: string; by: string; href: string };
+export type PullRequest = { what: string; href: string; featured?: boolean; quote?: Quote };
 export type OpenSourceProject = { name: string; stars?: string; partOf?: string; prs: PullRequest[] };
 export const openSource: { title: string; note: string; all: string; projects: OpenSourceProject[] } = {
   title: "Open source contributions",
@@ -1435,6 +1438,11 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: "Fixed overlays so they respect the keyboardClose setting and no longer close the phone keyboard.",
           href: "https://github.com/ionic-team/ionic-framework/pull/31867",
+          quote: {
+            text: "Congrats on your first contribution to Ionic Framework, and thanks for turning the review around so quickly! This fix will be included in the next release.",
+            by: "@thetaPC, Ionic Framework",
+            href: "https://github.com/ionic-team/ionic-framework/pull/31867#issuecomment-7428124800",
+          },
           featured: true,
         },
       ],
@@ -1483,17 +1491,27 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: "Fixed a statistics function (signrank CDF) that rounded values instead of flooring them.",
           href: "https://github.com/stdlib-js/stdlib/pull/17800",
+          quote: {
+            text: "Thanks for updating all three! This looks good to me.",
+            by: "Mara Averick, stdlib",
+            href: "https://github.com/stdlib-js/stdlib/pull/17800#pullrequestreview-6470771549",
+          },
           featured: true,
         },
       ],
     },
     {
-      name: "AntV X6",
-      stars: "6k+",
+      name: "JS-Interpreter, by Neil Fraser",
+      stars: "2k+",
       prs: [
         {
-          what: "Fixed cell tools staying visible after their diagram cell was hidden.",
-          href: "https://github.com/antvis/X6/pull/5143",
+          what: "Fixed an error thrown when breaking out of a labelled try statement.",
+          href: "https://github.com/NeilFraser/JS-Interpreter/pull/294",
+          quote: {
+            text: "Yes, this looks good to me. This bug was a challenging one to understand. Thanks!",
+            by: "Neil Fraser, creator of JS-Interpreter",
+            href: "https://github.com/NeilFraser/JS-Interpreter/pull/294#issuecomment-8139655391",
+          },
           featured: true,
         },
       ],
@@ -1525,6 +1543,11 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: "Fixed bold, italic and strikethrough when the selection has a space at the edge.",
           href: "https://github.com/Vanessa219/vditor/pull/1962",
+          quote: {
+            text: "Thank you for the fix and the regression tests.",
+            by: "@88250, Vditor",
+            href: "https://github.com/Vanessa219/vditor/pull/1962#issuecomment-8028866194",
+          },
         },
       ],
     },
@@ -1535,6 +1558,16 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: "Links now work when there are spaces around the URL.",
           href: "https://github.com/TiddlyWiki/TiddlyWiki5/pull/10191",
+        },
+      ],
+    },
+    {
+      name: "AntV X6",
+      stars: "6k+",
+      prs: [
+        {
+          what: "Fixed cell tools staying visible after their diagram cell was hidden.",
+          href: "https://github.com/antvis/X6/pull/5143",
         },
       ],
     },
@@ -1589,6 +1622,11 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: "Fixed the wrong AI model being used after approving a plan.",
           href: "https://github.com/Nano-Collective/nanocoder/pull/2533",
+          quote: {
+            text: "Sharing one helper between Shift+Tab and plan approval is the right way to stop the two drifting again, and awaiting the switch before the mode flip is the detail that matters: it keeps the implementation turn off the plan-mode client.",
+            by: "@will-lamerton, Nanocoder",
+            href: "https://github.com/Nano-Collective/nanocoder/pull/2533#pullrequestreview-6188055378",
+          },
         },
       ],
     },
@@ -1599,6 +1637,11 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: "Toast timers now resume after a hovered or focused toast is dismissed.",
           href: "https://github.com/kobaltedev/kobalte/pull/951",
+          quote: {
+            text: "Thanks for iterating through all of these edge cases — this is looking great!",
+            by: "@davedbase, Kobalte",
+            href: "https://github.com/kobaltedev/kobalte/pull/951#pullrequestreview-6515874304",
+          },
         },
       ],
     },
@@ -1637,10 +1680,20 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: "Fixed long profile badge names not wrapping.",
           href: "https://github.com/ONEARMY/community-platform/pull/5112",
+          quote: {
+            text: "Great @MAmmaadTehseen, thank you!",
+            by: "@mariojsnunes, ONEARMY",
+            href: "https://github.com/ONEARMY/community-platform/pull/5112#issuecomment-7589872405",
+          },
         },
         {
           what: "Moved the user settings buttons to the new UI library.",
           href: "https://github.com/ONEARMY/community-platform/pull/5185",
+          quote: {
+            text: "Lovely, thanks!",
+            by: "@benfurber, ONEARMY",
+            href: "https://github.com/ONEARMY/community-platform/pull/5185#issuecomment-7989833100",
+          },
         },
       ],
     },

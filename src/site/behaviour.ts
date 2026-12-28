@@ -488,6 +488,76 @@ export function start(): () => void {
     cleanups.push(() => clearTimeout(t));
   });
 
+  /* ---------- open source: what the maintainer said, on hover, tap or Enter ----------
+     The button and the card are a native popover pair, so Escape and a tap outside
+     already close it. This adds the hover and keeps the card beside its button. */
+  {
+    let cur: { b: HTMLElement; c: HTMLElement } | null = null,
+      t = 0;
+    const place = () => {
+      if (!cur) return;
+      const r = cur.b.getBoundingClientRect(),
+        w = cur.c.offsetWidth,
+        h = cur.c.offsetHeight,
+        vw = root.clientWidth;
+      const x = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, vw - w - 12)),
+        // above the button and clear of the nav bar, or below it when there is more room there
+        above = r.top - 72,
+        below = innerHeight - r.bottom - 16,
+        y = above >= h || above >= below ? Math.max(12, r.top - h - 4) : Math.min(r.bottom + 4, innerHeight - h - 12);
+      cur.c.style.setProperty("--x", `${Math.round(x)}px`);
+      cur.c.style.setProperty("--y", `${Math.round(y)}px`);
+    };
+    const hide = (c: HTMLElement) => {
+      clearTimeout(t);
+      if (c.matches(":popover-open")) c.hidePopover();
+    };
+    const show = (b: HTMLElement, c: HTMLElement) => {
+      clearTimeout(t);
+      if (c.matches(":popover-open")) return;
+      c.classList.add("at");
+      // naming the button as the source puts the card's link next in the Tab order
+      (c.showPopover as (o?: { source: HTMLElement }) => void).call(c, { source: b });
+      cur = { b, c };
+      place();
+      b.classList.add("on");
+    };
+    $$<HTMLButtonElement>(".qb").forEach((b) => {
+      const c = d.getElementById(b.getAttribute("popovertarget") ?? "");
+      if (!c || !c.showPopover) return;
+      const item = b.closest<HTMLElement>("[data-said]") ?? b;
+      const enter = (e: PointerEvent, wait: number) => {
+        if (e.pointerType !== "mouse") return;
+        clearTimeout(t);
+        t = window.setTimeout(() => show(b, c), wait);
+      };
+      const leave = (e: PointerEvent) => {
+        if (e.pointerType !== "mouse") return;
+        clearTimeout(t);
+        // long enough to move from the item onto the card and use its link
+        t = window.setTimeout(() => hide(c), 260);
+      };
+      on<PointerEvent>(item, "pointerenter", (e) => enter(e, 140));
+      on<PointerEvent>(item, "pointerleave", leave);
+      on<PointerEvent>(c, "pointerenter", (e) => enter(e, 0));
+      on<PointerEvent>(c, "pointerleave", leave);
+      on<PointerEvent>(b, "click", (e) => {
+        e.preventDefault();
+        // a mouse has already opened it by hovering, so its click must not close it again
+        if (c.matches(":popover-open") && e.pointerType !== "mouse") hide(c);
+        else show(b, c);
+      });
+      on<ToggleEvent>(c, "toggle", (e) => {
+        if (e.newState !== "closed") return;
+        b.classList.remove("on");
+        if (cur?.c === c) cur = null;
+      });
+    });
+    on(window, "scroll", place, { passive: true });
+    on(window, "resize", place);
+    cleanups.push(() => clearTimeout(t));
+  }
+
   /* ---------- the transit pass tilts toward the pointer ---------- */
   if (!RM && hoverable) {
     const pw = $(".passw"),

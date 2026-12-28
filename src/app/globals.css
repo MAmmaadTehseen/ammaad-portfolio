@@ -325,6 +325,27 @@ details .dg{margin:0}
 .osg a:hover b{text-decoration:underline 2px var(--lc);text-underline-offset:4px}
 .os .go{margin-top:24px}
 @media (max-width:820px){.osl{columns:1}}
+/* what a maintainer said: a button on the item, and the card it opens */
+.qb{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--lc);transition:background .2s}
+.qb:hover,.qb.on{background:color-mix(in srgb,var(--lc) 18%,transparent)}
+.os .card .qb{margin:-10px -10px -10px auto}
+.osg li[data-said]{display:flex;align-items:flex-start;gap:4px}
+.osg li[data-said] a{flex:1}
+.osg li+li[data-said]{border-top:1px solid var(--rule)}
+.osg li+li[data-said] a{border-top:0}
+.qc{width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px 24px 18px;border:1.5px solid var(--lc);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 18px 50px rgb(0 0 0/.45)}
+.qc.at{position:fixed;inset:auto;margin:0;left:var(--x);top:var(--y)}
+.qc::backdrop{background:none}
+.qc .meta{margin:0 0 12px}
+.qc .qw{color:var(--mut);font-size:15px;line-height:1.45}
+.qc figure{margin:14px 0 6px;padding-top:14px;border-top:1px solid var(--rule)}
+.qc blockquote{margin:0;font:600 22px/1.25 var(--dsp);text-wrap:pretty}
+.qc figcaption{margin-top:10px;color:var(--mut);font-size:15px;font-weight:500}
+@media (prefers-reduced-motion:no-preference){
+  .qc{opacity:0;transform:translateY(6px);transition:opacity .18s,transform .25s var(--ease),display .18s allow-discrete,overlay .18s allow-discrete}
+  .qc:popover-open{opacity:1;transform:none}
+  @starting-style{.qc:popover-open{opacity:0;transform:translateY(6px)}}
+}
 
 /* ---------- timetable ---------- */
 .tt{background:var(--soft)}
