@@ -1517,6 +1517,20 @@ export const openSource: { title: string; note: string; all: string; projects: O
       ],
     },
     {
+      name: "Bubblewrap, by Google Chrome Labs",
+      stars: "3k+",
+      prs: [
+        {
+          what: "Fixed the install command failing when you name the app file.",
+          href: "https://github.com/GoogleChromeLabs/bubblewrap/pull/1097",
+        },
+        {
+          what: "Folder paths starting with ~ now work for the JDK and Android SDK settings.",
+          href: "https://github.com/GoogleChromeLabs/bubblewrap/pull/1098",
+        },
+      ],
+    },
+    {
       name: "Sequelize website",
       partOf: "Sequelize",
       prs: [
