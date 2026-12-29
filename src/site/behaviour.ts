@@ -6,7 +6,7 @@
    function that removes every listener, timer, observer and frame it set up.
 
    Reduced motion is a real path, not a stub: no trains, no split-flap, no
-   diagram packets, no cursor threads, no magnet, no tilt; reveals show at once.
+   diagram packets, no magnet, no tilt; reveals show at once.
    ============================================================ */
 
 const STORE = "readout:channel";
@@ -579,33 +579,15 @@ export function start(): () => void {
     }
   }
 
-  /* ---------- cursor: spring threads, magnetic buttons ----------
-     Twenty-four hairline threads, six per line colour, hang from the pointer on springs.
-     Each is a chain of nodes: the first is pulled to the pointer, every other node to the
-     one ahead of it and nudged by its velocity, and the pull weakens down the chain, so a
-     fast move whips the threads into loops that orbit and settle back onto the pointer.
-     On dark bands they add up like light; the line of the section underneath runs a
-     little stronger. Buttons and links lean toward the pointer, and a click bursts into
-     eight octilinear sparks. Mouse and trackpad only, apart from the sparks on a tap.
-     The canvas draws nothing, and the loop stops, once everything has settled. */
+  /* ---------- cursor: magnetic buttons, click sparks ----------
+     Buttons and links lean toward the pointer, and a click bursts into eight octilinear
+     sparks. Mouse and trackpad only, apart from the sparks on a tap. The canvas draws
+     nothing, and the loop stops, once everything has settled. */
   const cv = $<HTMLCanvasElement>("#trail"),
     cx = cv?.getContext("2d");
   if (!RM && cv && cx) {
     const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-    type Node = { x: number; y: number; vx: number; vy: number };
     type Rgb = [number, number, number];
-    // spring per thread varies a little so no two follow alike; tension softens it down the chain
-    const TH = 24,
-      M = 40,
-      DAMP = 0.25,
-      TENSION = 0.98,
-      STEP = 1000 / 60;
-    const lines = Array.from({ length: TH }, (_, i) => ({
-      c: i % 4,
-      k: 0.45 + (i / TH) * 0.025 + (Math.random() - 0.5) * 0.1,
-      f: 0.5 + (Math.random() - 0.5) * 0.01,
-      n: Array.from({ length: M }, (): Node => ({ x: 0, y: 0, vx: 0, vy: 0 })),
-    }));
     const sparks: { x: number; y: number; a: number; t: number; c: Rgb }[] = [];
     const mag = new Map<HTMLElement, { x: number; y: number; tx: number; ty: number }>();
     let W = 0,
@@ -616,13 +598,9 @@ export function start(): () => void {
       moved = -1e4,
       raf = 0,
       lt = 0,
-      acc = 0,
-      energy = 0,
       repick = false;
     let host: Element | null = null,
-      lead = -1,
-      cL: Rgb[] = LK.map((): Rgb => [128, 128, 128]),
-      dark = false;
+      cL: Rgb[] = LK.map((): Rgb => [128, 128, 128]);
     let tgt: Element | null = null,
       box: { x: number; y: number; w: number; h: number; me: HTMLElement | null } | null = null;
     const size = () => {
@@ -647,14 +625,11 @@ export function start(): () => void {
       return m ? [Number(m[0]), Number(m[1]), Number(m[2])] : [128, 128, 128];
     };
     const css = (c: Rgb, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
-    const lum = (c: Rgb) => (c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114) / 255;
     const pick = (el: Element | null) => {
       const h = el?.closest?.("[data-line]") || d.body;
       if (h === host) return;
       host = h;
-      lead = LK.indexOf((h as HTMLElement).dataset.line || "");
       cL = LK.map((x) => rgb(h, x));
-      dark = lum(rgb(h, "bg")) < 0.4;
     };
 
     /* magnetic targets: the switch moves as one piece so its sliding pill stays under the label */
@@ -692,15 +667,7 @@ export function start(): () => void {
         "pointermove",
         (e) => {
           if (e.pointerType !== "mouse") return;
-          if (!seen) {
-            seen = true;
-            lines.forEach((l) =>
-              l.n.forEach((p) => {
-                p.x = e.clientX;
-                p.y = e.clientY;
-              }),
-            );
-          }
+          seen = true;
           mx = e.clientX;
           my = e.clientY;
           moved = performance.now();
@@ -743,44 +710,10 @@ export function start(): () => void {
       { passive: true },
     );
 
-    /* one fixed 60 Hz step of the springs, so the loops look the same on a 120 Hz screen */
-    const step = () => {
-      let en = 0;
-      for (const l of lines) {
-        let k = l.k;
-        for (let j = 0; j < M; j++) {
-          const p = l.n[j];
-          if (!j) {
-            p.vx += (mx - p.x) * k;
-            p.vy += (my - p.y) * k;
-          } else {
-            const q = l.n[j - 1];
-            p.vx += (q.x - p.x) * k + q.vx * DAMP;
-            p.vy += (q.y - p.y) * k + q.vy * DAMP;
-          }
-          p.vx *= l.f;
-          p.vy *= l.f;
-          p.x += p.vx;
-          p.y += p.vy;
-          k *= TENSION;
-          en += Math.abs(p.vx) + Math.abs(p.vy);
-        }
-      }
-      return en;
-    };
-    const draw = (n: Node[]) => {
-      let j = 1;
-      cx.beginPath();
-      cx.moveTo(n[0].x, n[0].y);
-      for (; j < M - 2; j++) cx.quadraticCurveTo(n[j].x, n[j].y, (n[j].x + n[j + 1].x) / 2, (n[j].y + n[j + 1].y) / 2);
-      cx.quadraticCurveTo(n[j].x, n[j].y, n[j + 1].x, n[j + 1].y);
-      cx.stroke();
-    };
-
     const frame = (t: number) => {
       raf = 0;
       if (dead) return;
-      const dt = Math.min(64, lt ? t - lt : STEP),
+      const dt = Math.min(64, lt ? t - lt : 16.7),
         s = dt / 16.7;
       lt = t;
       if (repick) {
@@ -789,17 +722,6 @@ export function start(): () => void {
         pick(el);
         hover(el?.closest?.(SEL) || null);
         if (tgt) measure();
-      }
-
-      if (fine && seen) {
-        acc += dt;
-        let n = 0;
-        while (acc >= STEP && n < 4) {
-          energy = step();
-          acc -= STEP;
-          n++;
-        }
-        if (n === 4) acc = 0;
       }
 
       /* magnet: small controls travel further than wide cards, and settle with a little spring */
@@ -830,18 +752,8 @@ export function start(): () => void {
         } else el.style.translate = `${m.x.toFixed(2)}px ${m.y.toFixed(2)}px`;
       }
 
-      /* canvas: hairlines that add up like light on dark bands, a coloured scribble on paper */
+      /* canvas: the click sparks */
       cx.clearRect(0, 0, W, H);
-      if (fine && energy > 0.5) {
-        cx.globalCompositeOperation = dark ? "lighter" : "source-over";
-        for (const l of lines) {
-          const lit = l.c === lead;
-          cx.lineWidth = lit ? 1.3 : 1;
-          cx.strokeStyle = css(cL[l.c], (dark ? 0.3 : 0.38) + (lit ? 0.22 : 0));
-          draw(l.n);
-        }
-        cx.globalCompositeOperation = "source-over";
-      }
       cx.lineCap = "round";
       for (let i = sparks.length - 1; i >= 0; i--) {
         const p = sparks[i],
@@ -861,10 +773,9 @@ export function start(): () => void {
         cx.stroke();
       }
 
-      if (t - moved < 400 || energy > 0.5 || sparks.length || mag.size) raf = requestAnimationFrame(frame);
+      if (t - moved < 400 || sparks.length || mag.size) raf = requestAnimationFrame(frame);
       else {
         lt = 0;
-        acc = 0;
         cx.clearRect(0, 0, W, H);
       }
     };
