@@ -1630,6 +1630,16 @@ export const openSource: { title: string; note: string; all: string; projects: O
       ],
     },
     {
+      name: "MathLive",
+      stars: "2k+",
+      prs: [
+        {
+          what: "Screen readers now speak overlines, underlines and arrows drawn over math.",
+          href: "https://github.com/arnog/mathlive/pull/3186",
+        },
+      ],
+    },
+    {
       name: "Nanocoder",
       stars: "2k+",
       prs: [
