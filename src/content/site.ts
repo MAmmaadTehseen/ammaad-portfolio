@@ -1428,7 +1428,7 @@ export type PullRequest = { what: string; href: string; featured?: boolean; quot
 export type OpenSourceProject = { name: string; stars?: string; partOf?: string; prs: PullRequest[] };
 export const openSource: { title: string; note: string; all: string; projects: OpenSourceProject[] } = {
   title: "Open source contributions",
-  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Sequelize, Ember.js, Elastic Charts and Google Chrome Labs' Bubblewrap.",
+  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Swiper, Sequelize, Elastic Charts and Google Chrome Labs' Bubblewrap.",
   all: "https://github.com/search?q=author%3AMAmmaadTehseen+is%3Apr+is%3Amerged&type=pullrequests",
   projects: [
     {
@@ -1459,13 +1459,23 @@ export const openSource: { title: string; note: string; all: string; projects: O
       ],
     },
     {
+      name: "Swiper",
+      stars: "41k+",
+      prs: [
+        {
+          what: "Fixed slides being cut off when the phone's address bar shows or hides.",
+          href: "https://github.com/nolimits4web/swiper/pull/8296",
+          featured: true,
+        },
+      ],
+    },
+    {
       name: "Ember.js",
       stars: "22k+",
       prs: [
         {
           what: "Clearer error message for named blocks nested inside other blocks.",
           href: "https://github.com/emberjs/ember.js/pull/21959",
-          featured: true,
         },
         {
           what: "Documented that {{#each}} does not support sparse arrays.",
