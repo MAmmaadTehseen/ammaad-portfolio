@@ -1428,7 +1428,7 @@ export type PullRequest = { what: string; href: string; featured?: boolean; quot
 export type OpenSourceProject = { name: string; stars?: string; partOf?: string; prs: PullRequest[] };
 export const openSource: { title: string; note: string; all: string; projects: OpenSourceProject[] } = {
   title: "Open source contributions",
-  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Swiper, Sequelize, Elastic Charts and Google Chrome Labs' Bubblewrap.",
+  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Swiper, Sequelize, Microsoft's Lage, Elastic Charts and Google Chrome Labs' Bubblewrap.",
   all: "https://github.com/search?q=author%3AMAmmaadTehseen+is%3Apr+is%3Amerged&type=pullrequests",
   projects: [
     {
@@ -1499,6 +1499,17 @@ export const openSource: { title: string; note: string; all: string; projects: O
       ],
     },
     {
+      name: "Lage, by Microsoft",
+      stars: "800+",
+      prs: [
+        {
+          what: "Scripts run through Yarn or pnpm no longer get a stray extra argument.",
+          href: "https://github.com/microsoft/lage/pull/1300",
+          featured: true,
+        },
+      ],
+    },
+    {
       name: "Elastic Charts, by Elastic",
       stars: "400+",
       prs: [
@@ -1541,7 +1552,6 @@ export const openSource: { title: string; note: string; all: string; projects: O
             by: "Neil Fraser, creator of JS-Interpreter",
             href: "https://github.com/NeilFraser/JS-Interpreter/pull/294#issuecomment-8139655391",
           },
-          featured: true,
         },
       ],
     },
@@ -1641,6 +1651,16 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: "Read-only mode no longer uploads settings to the server.",
           href: "https://github.com/haierkeys/obsidian-fast-note-sync/pull/343",
+        },
+      ],
+    },
+    {
+      name: "Obsidian Linter",
+      stars: "2k+",
+      prs: [
+        {
+          what: "Footnotes are now matched to their references even when upper and lower case differ.",
+          href: "https://github.com/platers/obsidian-linter/pull/1707",
         },
       ],
     },
