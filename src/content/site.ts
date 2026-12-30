@@ -1671,6 +1671,15 @@ export const openSource: { title: string; note: string; all: string; projects: O
           what: "Footnotes are now matched to their references even when upper and lower case differ.",
           href: "https://github.com/platers/obsidian-linter/pull/1707",
         },
+        {
+          what: "Pasting code no longer loses numbers that only look like footnotes.",
+          href: "https://github.com/platers/obsidian-linter/pull/1708",
+          quote: {
+            text: "I will go ahead and accept this as it was likely not the original intent to hit pasted code blocks or inline code.",
+            by: "Peter Kaufman, Obsidian Linter",
+            href: "https://github.com/platers/obsidian-linter/pull/1708#issuecomment-8222065734",
+          },
+        },
       ],
     },
     {
