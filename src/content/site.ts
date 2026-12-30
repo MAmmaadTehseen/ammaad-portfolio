@@ -1428,7 +1428,7 @@ export type PullRequest = { what: string; href: string; featured?: boolean; quot
 export type OpenSourceProject = { name: string; stars?: string; partOf?: string; prs: PullRequest[] };
 export const openSource: { title: string; note: string; all: string; projects: OpenSourceProject[] } = {
   title: "Open source contributions",
-  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Swiper, Sequelize, Microsoft's Lage, Elastic Charts and Google Chrome Labs' Bubblewrap.",
+  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Swiper, Sequelize, discord.js, Microsoft's Lage and Google Chrome Labs' Bubblewrap.",
   all: "https://github.com/search?q=author%3AMAmmaadTehseen+is%3Apr+is%3Amerged&type=pullrequests",
   projects: [
     {
@@ -1465,6 +1465,17 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: "Fixed slides being cut off when the phone's address bar shows or hides.",
           href: "https://github.com/nolimits4web/swiper/pull/8296",
+          featured: true,
+        },
+      ],
+    },
+    {
+      name: "discord.js",
+      stars: "26k+",
+      prs: [
+        {
+          what: "Fixed an error thrown when checking or changing message flags by name.",
+          href: "https://github.com/discordjs/discord.js/pull/11822",
           featured: true,
         },
       ],
@@ -1521,7 +1532,6 @@ export const openSource: { title: string; note: string; all: string; projects: O
             by: "@biamalveiro, Elastic Charts",
             href: "https://github.com/elastic/elastic-charts/pull/2996#pullrequestreview-6543593139",
           },
-          featured: true,
         },
       ],
     },
