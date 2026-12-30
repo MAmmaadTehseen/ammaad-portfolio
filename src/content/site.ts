@@ -1608,6 +1608,15 @@ export const openSource: { title: string; note: string; all: string; projects: O
           what: "Links now work when there are spaces around the URL.",
           href: "https://github.com/TiddlyWiki/TiddlyWiki5/pull/10191",
         },
+        {
+          what: "Text boxes set to take focus now do so inside pop-up windows too.",
+          href: "https://github.com/TiddlyWiki/TiddlyWiki5/pull/10193",
+          quote: {
+            text: "thank you, much appreciated.",
+            by: "Jeremy Ruston, creator of TiddlyWiki",
+            href: "https://github.com/TiddlyWiki/TiddlyWiki5/pull/10193#issuecomment-8221664657",
+          },
+        },
       ],
     },
     {
