@@ -1428,7 +1428,7 @@ export type PullRequest = { what: string; href: string; featured?: boolean; quot
 export type OpenSourceProject = { name: string; stars?: string; partOf?: string; prs: PullRequest[] };
 export const openSource: { title: string; note: string; all: string; projects: OpenSourceProject[] } = {
   title: "Open source contributions",
-  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Swiper, Sequelize, discord.js, Microsoft's Lage and Google Chrome Labs' Bubblewrap.",
+  note: "Bug fixes, features and docs in JavaScript and TypeScript projects, including Ionic, Swiper, discord.js, IBM's Carbon, Microsoft's Lage and Google Chrome Labs' Bubblewrap.",
   all: "https://github.com/search?q=author%3AMAmmaadTehseen+is%3Apr+is%3Amerged&type=pullrequests",
   projects: [
     {
@@ -1454,7 +1454,6 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: 'Fixed sync() adding indexes to existing tables when "alter" was not requested.',
           href: "https://github.com/sequelize/sequelize/pull/18689",
-          featured: true,
         },
       ],
     },
@@ -1491,6 +1490,17 @@ export const openSource: { title: string; note: string; all: string; projects: O
         {
           what: "Documented that {{#each}} does not support sparse arrays.",
           href: "https://github.com/emberjs/ember.js/pull/21953",
+        },
+      ],
+    },
+    {
+      name: "Carbon Design System, by IBM",
+      stars: "9k+",
+      prs: [
+        {
+          what: "Fixed very large dropdowns freezing the page: 50,000 options now render in 4 seconds, not 200.",
+          href: "https://github.com/carbon-design-system/carbon/pull/24586",
+          featured: true,
         },
       ],
     },
