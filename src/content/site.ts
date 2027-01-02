@@ -1859,6 +1859,16 @@ export const openSource: { title: string; note: string; all: string; projects: O
         },
       ],
     },
+    {
+      name: "date-holidays",
+      stars: "1.1k+",
+      prs: [
+        {
+          what: "Corrected Ukraine's public holidays: Victory Day moved to 8 May from 2024 onward.",
+          href: "https://github.com/commenthol/date-holidays/pull/770",
+        },
+      ],
+    },
   ],
 };
 
