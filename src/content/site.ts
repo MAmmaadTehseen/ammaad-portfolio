@@ -1834,6 +1834,31 @@ export const openSource: { title: string; note: string; all: string; projects: O
         },
       ],
     },
+    {
+      name: "Kule",
+      stars: "500+",
+      prs: [
+        {
+          what: "On phones, the video caption now gets out of the way when the sign-in card opens, instead of covering the inputs and buttons.",
+          href: "https://github.com/zaylora/video-canvas/pull/392",
+        },
+      ],
+    },
+    {
+      name: "ioBroker",
+      stars: "290+",
+      prs: [
+        {
+          what: "An add-on's settings tab no longer stays behind in the admin menu after a new version removes it.",
+          href: "https://github.com/ioBroker/ioBroker.js-controller/pull/3832",
+          quote: {
+            text: "lgtm",
+            by: "@GermanBluefox, ioBroker",
+            href: "https://github.com/ioBroker/ioBroker.js-controller/pull/3832#pullrequestreview-6584925027",
+          },
+        },
+      ],
+    },
   ],
 };
 
